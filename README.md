@@ -48,21 +48,45 @@ The status update, budget commitment, and decision history are written in the sa
 
 ## Run in SQL*Plus
 
-Start with SQL*Plus already connected to your dedicated project schema. The session should have been opened from the project folder (the one containing `install.sql` and `demo.sql`). At the `SQL>` prompt, you can check the schema and folder:
+Open SQL*Plus from the project folder containing `database/` and `demo/`. Connect to your dedicated project schema and use an empty schema for a fresh setup. At the `SQL>` prompt, check your login and folder and set up the output for the walkthrough.
 
 ```sql
 SHOW USER
 HOST CD
+SET SERVEROUTPUT ON SIZE UNLIMITED
+SET AUTOCOMMIT OFF
+SET LINESIZE 180
+SET PAGESIZE 50
 ```
 
-From that prompt, run the two files in order on a fresh schema:
+### 1. Build the database
+
+Run each file in order. Check its output before moving to the next file. If the database is already set up for this project, move to the walkthrough.
 
 ```sql
-@install.sql
-@demo.sql
+@database/01_schema_and_seed.sql
+@database/03_budget_scoring_functions.sql
+@database/04_request_lifecycle.sql
+@database/05_evaluation_engine.sql
+@database/06_trigger_and_package.sql
+@database/07_reporting_objects.sql
 ```
 
-If the project is already installed and the request table is empty, run only `@demo.sql`. The demo saves its two sample requests. To show detailed reports again, run `@demo/11_report_queries.sql`.
+The first file creates the tables and loads the sample employees and budget. The remaining files add the budget and scoring functions, request submission and HOD review, evaluation and final decisions, the status trigger and package, and the reporting objects.
+
+### 2. Run the two-request walkthrough
+
+Run this once against the seeded database to reproduce the results below. The script creates and commits both requests.
+
+```sql
+@demo/08_request_workflow.sql
+```
+
+To show the saved requests, decision history, and budget breakdown again, run the read-only reports:
+
+```sql
+@demo/11_report_queries.sql
+```
 
 ## Sample walkthrough
 
