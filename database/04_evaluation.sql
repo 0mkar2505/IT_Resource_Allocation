@@ -1,5 +1,5 @@
 PROMPT ========================================
-PROMPT MODULE 05 - EVALUATION AND FINAL DECISIONS
+PROMPT MODULE 04 - EVALUATION AND FINAL DECISIONS
 PROMPT ========================================
 
 CREATE OR REPLACE PROCEDURE evaluate_request (

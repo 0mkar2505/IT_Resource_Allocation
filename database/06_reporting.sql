@@ -1,5 +1,5 @@
 PROMPT ========================================
-PROMPT MODULE 07 - REPORTING OBJECTS
+PROMPT MODULE 06 - REPORTING OBJECTS
 PROMPT ========================================
 
 CREATE OR REPLACE PROCEDURE pending_request_report

@@ -1,5 +1,5 @@
 PROMPT ========================================
-PROMPT MODULE 08 - REQUEST WORKFLOW AND PRIORITY
+PROMPT REQUEST WORKFLOW AND PRIORITY
 PROMPT ========================================
 
 DECLARE

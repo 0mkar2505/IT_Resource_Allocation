@@ -1,5 +1,5 @@
 PROMPT ========================================
-PROMPT MODULE 03 - BUDGET AND WEIGHTED SCORING
+PROMPT MODULE 02 - BUDGET AND WEIGHTED SCORING
 PROMPT ========================================
 
 CREATE OR REPLACE FUNCTION get_available_budget (

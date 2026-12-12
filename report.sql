@@ -1,5 +1,5 @@
 PROMPT ========================================
-PROMPT MODULE 11 - READ-ONLY REPORT QUERIES
+PROMPT READ-ONLY REPORT QUERIES
 PROMPT ========================================
 
 COLUMN resource_description FORMAT A35

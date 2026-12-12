@@ -38,7 +38,7 @@ The entity relationship diagram connects employees and departments to their reso
 
 ![Entity relationship diagram linking requests to employees, departments, reviews, evaluations, budget transactions, and decisions](docs/diagrams/entity-relationship-diagram.png)
 
-The diagram shows the conceptual model. In Oracle, the available budget is calculated from the annual allocation, earmarked funds, and recorded commitments. The implementation also includes a resource category lookup. For exact columns, data types, and constraints, see the [Oracle schema script](01_schema.sql).
+The diagram shows the conceptual model. In Oracle, the available budget is calculated from the annual allocation, earmarked funds, and recorded commitments. The implementation also includes a resource category lookup. For exact columns, data types, and constraints, see the [Oracle schema script](database/01_schema.sql).
 
 ## Concurrent approvals
 
@@ -48,7 +48,7 @@ The status update, budget commitment, and decision history are written in the sa
 
 ## Run in SQL*Plus
 
-Open SQL*Plus from the project folder containing `01_schema.sql`. Connect to your dedicated project schema and use an empty schema for a fresh setup. At the `SQL>` prompt, check your login and folder and set up the output for the walkthrough.
+Open SQL*Plus from the project folder containing `setup.sql` and the `database/` folder. Connect to your dedicated project schema and use an empty schema for a fresh setup. At the `SQL>` prompt, check your login and folder and set up the output for the walkthrough.
 
 ```sql
 SHOW USER
@@ -61,30 +61,45 @@ SET PAGESIZE 50
 
 ### 1. Build the database
 
-Run each file in order. Check each command before moving on. Continue to scoring after the verification prints `Initial setup checks passed.` If the database is already set up for this project, move to the walkthrough.
+To run the six database modules together, enter:
 
 ```sql
-@01_schema.sql
-@02_verify.sql
-@03_scoring.sql
-@04_requests.sql
-@05_evaluation.sql
-@06_controls.sql
-@07_reporting.sql
+@setup.sql
 ```
 
-### 2. Run the two-request walkthrough
-
-Run this once against the seeded database to reproduce the results below. The script creates and commits both requests.
+For a step-by-step presentation, run the same modules one at a time in this order:
 
 ```sql
-@08_workflow.sql
+@database/01_schema.sql
+@database/02_scoring.sql
+@database/03_requests.sql
+@database/04_evaluation.sql
+@database/05_controls.sql
+@database/06_reporting.sql
 ```
 
-To show the saved requests, decision history, and budget breakdown again, run the read-only reports:
+### 2. Verify the database
+
+After setup, run:
 
 ```sql
-@11_reports.sql
+@verify.sql
+```
+
+It checks the 36 project objects, compilation errors, the status trigger, sequence settings, and sample data. It also reconciles the available budget and checks any stored evaluation scores. You can run it again after the demo.
+
+### 3. Run the two-request walkthrough
+
+On a fresh setup, run this once to create and save both sample requests:
+
+```sql
+@demo.sql
+```
+
+To view the saved requests, decision history, and budget breakdown, run:
+
+```sql
+@report.sql
 ```
 
 ## Clean up a previous or partial install
@@ -112,15 +127,16 @@ The computers commit INR 250,000, leaving INR 5,750,000 available. Security Soft
 
 | File | What it does |
 |---|---|
-| [01_schema.sql](01_schema.sql) | Creates the tables and sequences, then loads the sample data. |
-| [02_verify.sql](02_verify.sql) | Checks the tables, sequences, seed data, evaluation weights, and starting budget. |
-| [03_scoring.sql](03_scoring.sql) | Adds the weighted scoring and available-budget functions. |
-| [04_requests.sql](04_requests.sql) | Adds request submission and department-head review. |
-| [05_evaluation.sql](05_evaluation.sql) | Adds IT evaluation, final decisions, and budget commitments. |
-| [06_controls.sql](06_controls.sql) | Adds the status transition trigger and the request package. |
-| [07_reporting.sql](07_reporting.sql) | Creates the reporting view, synonym, employee index, and priority cursor. |
-| [08_workflow.sql](08_workflow.sql) | Runs and saves the two sample requests. |
-| [11_reports.sql](11_reports.sql) | Shows requests, decision history, scores, and budget totals. |
+| [setup.sql](setup.sql) | Runs modules 01 through 06 in order. |
+| [verify.sql](verify.sql) | Checks the installed objects, sample data, budget, and stored scores. |
 | [cleanup.sql](cleanup.sql) | Previews and removes the project objects after confirmation. |
+| [01_schema.sql](database/01_schema.sql) | Creates the tables and sequences, then loads the sample data. |
+| [02_scoring.sql](database/02_scoring.sql) | Adds the weighted scoring and available-budget functions. |
+| [03_requests.sql](database/03_requests.sql) | Adds request submission and department-head review. |
+| [04_evaluation.sql](database/04_evaluation.sql) | Adds IT evaluation, final decisions, and budget commitments. |
+| [05_controls.sql](database/05_controls.sql) | Adds the status transition trigger and the request package. |
+| [06_reporting.sql](database/06_reporting.sql) | Creates the reporting view, synonym, employee index, and priority cursor. |
+| [demo.sql](demo.sql) | Runs and saves the two sample requests. |
+| [report.sql](report.sql) | Shows requests, decision history, scores, and budget totals. |
 
 Use `logs/` for output saved manually with SQL*Plus `SPOOL`.

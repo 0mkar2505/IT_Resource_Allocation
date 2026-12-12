@@ -1,5 +1,5 @@
 PROMPT ========================================
-PROMPT MODULE 06 - STATUS TRIGGER AND PACKAGE
+PROMPT MODULE 05 - STATUS TRIGGER AND PACKAGE
 PROMPT ========================================
 
 CREATE OR REPLACE TRIGGER trg_request_status

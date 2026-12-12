@@ -1,5 +1,5 @@
 PROMPT ========================================
-PROMPT MODULE 04 - SUBMISSION AND HOD REVIEW
+PROMPT MODULE 03 - SUBMISSION AND HOD REVIEW
 PROMPT ========================================
 
 CREATE OR REPLACE PROCEDURE submit_request (
