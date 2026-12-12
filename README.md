@@ -88,9 +88,9 @@ After setup, run:
 
 It checks the 36 project objects, compilation errors, the status trigger, sequence settings, and sample data. It also reconciles the available budget and checks any stored evaluation scores. You can run it again after the demo.
 
-### 3. Run the two-request walkthrough
+### 3. Run the three-request walkthrough
 
-On a fresh setup, run this once to create and save both sample requests:
+On a fresh setup, run this once to create and save the three sample requests.
 
 ```sql
 @demo.sql
@@ -116,12 +116,13 @@ After cleaning up, connect to a dedicated project schema and run the database fi
 
 ## Sample walkthrough
 
-| Request | Score | Status after the demo |
-|---|---:|---|
-| Five computers | 85 | APPROVED |
-| Security Software | 93 | EVALUATED |
+| Request | Score | Status | Reason |
+|---|---:|---|---|
+| Five computers | 85 | APPROVED | Good score and sufficient funds. |
+| Enterprise Data Centre | 100 | ESCALATED | The request exceeds available funds, so it is referred to the VP. |
+| Premium Monitor | 69 | REJECTED | A non-senior requester scored below 70. |
 
-The computers commit INR 250,000, leaving INR 5,750,000 available. Security Software stays in the priority queue awaiting final processing.
+Only the computers commit funds. The INR 250,000 commitment leaves INR 5,750,000 of the sample budget available.
 
 ## SQL files
 
@@ -136,7 +137,7 @@ The computers commit INR 250,000, leaving INR 5,750,000 available. Security Soft
 | [04_evaluation.sql](database/04_evaluation.sql) | Adds IT evaluation, final decisions, and budget commitments. |
 | [05_controls.sql](database/05_controls.sql) | Adds the status transition trigger and the request package. |
 | [06_reporting.sql](database/06_reporting.sql) | Creates the reporting view, synonym, employee index, and priority cursor. |
-| [demo.sql](demo.sql) | Runs and saves the two sample requests. |
+| [demo.sql](demo.sql) | Runs and saves one approved, one escalated, and one rejected request. |
 | [report.sql](report.sql) | Shows requests, decision history, scores, and budget totals. |
 
 Use `logs/` for output saved manually with SQL*Plus `SPOOL`.
