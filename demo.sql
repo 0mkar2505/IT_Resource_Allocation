@@ -28,4 +28,5 @@ END;
 /
 
 @@demo/08_request_workflow.sql
-@@demo/11_report_queries.sql
+
+PROMPT For detailed reports, run @demo/11_report_queries.sql.

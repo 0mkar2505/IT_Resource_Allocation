@@ -48,26 +48,21 @@ The status update, budget commitment, and decision history are written in the sa
 
 ## Run in SQL*Plus
 
-Use Oracle Database and SQL*Plus. Open SQL*Plus from the repository root and connect to a fresh application schema with permission to create tables, sequences, procedures, triggers, views, and synonyms, plus tablespace quota.
-
-```powershell
-sqlplus /nolog
-```
-
-At the SQL*Plus prompt, replace the placeholders with your schema and database service. Enter your password when prompted.
+Start with SQL*Plus already connected to your dedicated project schema. The session should have been opened from the project folder (the one containing `install.sql` and `demo.sql`). At the `SQL>` prompt, you can check the schema and folder:
 
 ```sql
-CONNECT your_schema@//your_host:1521/your_pdb_service
+SHOW USER
+HOST CD
+```
+
+From that prompt, run the two files in order on a fresh schema:
+
+```sql
 @install.sql
 @demo.sql
 ```
 
-| Root script | When to use it |
-|---|---|
-| `install.sql` | Creates the database objects and loads the seed data. Use it for a fresh schema with no sample requests. |
-| `demo.sql` | Processes and commits four sample requests, then displays reports. It requires an installed schema with an empty request table. |
-
-To view the reports again after the demo, run `@demo/11_report_queries.sql`.
+If the project is already installed and the request table is empty, run only `@demo.sql`. The demo saves its two sample requests. To show detailed reports again, run `@demo/11_report_queries.sql`.
 
 ## Sample walkthrough
 
@@ -75,10 +70,8 @@ To view the reports again after the demo, run `@demo/11_report_queries.sql`.
 |---|---:|---|
 | Five computers | 85 | APPROVED |
 | Security Software | 93 | EVALUATED |
-| Office Laptops | 80 | EVALUATED |
-| Network Switches | 72 | EVALUATED |
 
-The computers commit INR 250,000, leaving INR 5,750,000 available. The other three requests stay in the priority queue in descending score order.
+The computers commit INR 250,000, leaving INR 5,750,000 available. Security Software stays in the priority queue awaiting final processing.
 
 ## Project files
 
