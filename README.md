@@ -38,7 +38,7 @@ The entity relationship diagram connects employees and departments to their reso
 
 ![Entity relationship diagram linking requests to employees, departments, reviews, evaluations, budget transactions, and decisions](docs/diagrams/entity-relationship-diagram.png)
 
-The diagram shows the conceptual model. In Oracle, the available budget is calculated from the annual allocation, earmarked funds, and recorded commitments. The implementation also includes a resource category lookup. For exact columns, data types, and constraints, see the [Oracle schema script](database/01_schema_and_seed.sql).
+The diagram shows the conceptual model. In Oracle, the available budget is calculated from the annual allocation, earmarked funds, and recorded commitments. The implementation also includes a resource category lookup. For exact columns, data types, and constraints, see the [Oracle schema script](01_schema.sql).
 
 ## Concurrent approvals
 
@@ -48,7 +48,7 @@ The status update, budget commitment, and decision history are written in the sa
 
 ## Run in SQL*Plus
 
-Open SQL*Plus from the project folder containing `database/` and `demo/`. Connect to your dedicated project schema and use an empty schema for a fresh setup. At the `SQL>` prompt, check your login and folder and set up the output for the walkthrough.
+Open SQL*Plus from the project folder containing `01_schema.sql`. Connect to your dedicated project schema and use an empty schema for a fresh setup. At the `SQL>` prompt, check your login and folder and set up the output for the walkthrough.
 
 ```sql
 SHOW USER
@@ -64,29 +64,39 @@ SET PAGESIZE 50
 Run each file in order. Check its output before moving to the next file. If the database is already set up for this project, move to the walkthrough.
 
 ```sql
-@database/01_schema_and_seed.sql
-@database/03_budget_scoring_functions.sql
-@database/04_request_lifecycle.sql
-@database/05_evaluation_engine.sql
-@database/06_trigger_and_package.sql
-@database/07_reporting_objects.sql
+@01_schema.sql
+@03_scoring.sql
+@04_requests.sql
+@05_evaluation.sql
+@06_controls.sql
+@07_reporting.sql
 ```
-
-The first file creates the tables and loads the sample employees and budget. The remaining files add the budget and scoring functions, request submission and HOD review, evaluation and final decisions, the status trigger and package, and the reporting objects.
 
 ### 2. Run the two-request walkthrough
 
 Run this once against the seeded database to reproduce the results below. The script creates and commits both requests.
 
 ```sql
-@demo/08_request_workflow.sql
+@08_workflow.sql
 ```
 
 To show the saved requests, decision history, and budget breakdown again, run the read-only reports:
 
 ```sql
-@demo/11_report_queries.sql
+@11_reports.sql
 ```
+
+## Clean up a previous or partial install
+
+If you dropped only the tables or an earlier install stopped halfway, old sequences and other objects can still block a fresh setup. Connect directly to the schema and pluggable database where those objects were created, then run:
+
+```sql
+@cleanup.sql
+```
+
+Review the object list and enter `1` to remove them. Press Enter to cancel. The script drops the project's named tables, sequences, and other database objects that exist and skips Oracle-maintained objects. It can clean a previous project install in `SYSTEM` and is disabled in `SYS`. Cleanup deletes the project data. Oracle commits DDL automatically, so a rollback cannot undo a completed drop.
+
+After cleaning up, connect to a dedicated project schema and run the database files in the order above. Module 01 creates new sequences with their original starting values.
 
 ## Sample walkthrough
 
@@ -97,8 +107,18 @@ To show the saved requests, decision history, and budget breakdown again, run th
 
 The computers commit INR 250,000, leaving INR 5,750,000 available. Security Software stays in the priority queue awaiting final processing.
 
-## Project files
+## SQL files
 
-- `database/` contains the schema, seed data, workflow procedures, evaluation engine, status trigger, and reporting objects.
-- `demo/` contains the sample workflow and read-only reporting queries.
-- `logs/` is available for output saved manually with SQL*Plus `SPOOL`.
+| File | What it does |
+|---|---|
+| [01_schema.sql](01_schema.sql) | Creates the tables and sequences, then loads the sample data. |
+| [03_scoring.sql](03_scoring.sql) | Adds the weighted scoring and available-budget functions. |
+| [04_requests.sql](04_requests.sql) | Adds request submission and department-head review. |
+| [05_evaluation.sql](05_evaluation.sql) | Adds IT evaluation, final decisions, and budget commitments. |
+| [06_controls.sql](06_controls.sql) | Adds the status transition trigger and the request package. |
+| [07_reporting.sql](07_reporting.sql) | Creates the reporting view, synonym, employee index, and priority cursor. |
+| [08_workflow.sql](08_workflow.sql) | Runs and saves the two sample requests. |
+| [11_reports.sql](11_reports.sql) | Shows requests, decision history, scores, and budget totals. |
+| [cleanup.sql](cleanup.sql) | Previews and removes the project objects after confirmation. |
+
+Use `logs/` for output saved manually with SQL*Plus `SPOOL`.
