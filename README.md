@@ -61,10 +61,11 @@ SET PAGESIZE 50
 
 ### 1. Build the database
 
-Run each file in order. Check its output before moving to the next file. If the database is already set up for this project, move to the walkthrough.
+Run each file in order. Check each command before moving on. Continue to scoring after the verification prints `Initial setup checks passed.` If the database is already set up for this project, move to the walkthrough.
 
 ```sql
 @01_schema.sql
+@02_verify.sql
 @03_scoring.sql
 @04_requests.sql
 @05_evaluation.sql
@@ -112,6 +113,7 @@ The computers commit INR 250,000, leaving INR 5,750,000 available. Security Soft
 | File | What it does |
 |---|---|
 | [01_schema.sql](01_schema.sql) | Creates the tables and sequences, then loads the sample data. |
+| [02_verify.sql](02_verify.sql) | Checks the tables, sequences, seed data, evaluation weights, and starting budget. |
 | [03_scoring.sql](03_scoring.sql) | Adds the weighted scoring and available-budget functions. |
 | [04_requests.sql](04_requests.sql) | Adds request submission and department-head review. |
 | [05_evaluation.sql](05_evaluation.sql) | Adds IT evaluation, final decisions, and budget commitments. |
