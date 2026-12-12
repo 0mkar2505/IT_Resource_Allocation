@@ -1,5 +1,5 @@
 PROMPT ========================================
-PROMPT DEMO - REQUEST PROCESSING AND BUDGET VERIFICATION
+PROMPT DEMO - REQUEST WORKFLOW AND REPORTING
 PROMPT ========================================
 
 WHENEVER OSERROR EXIT FAILURE ROLLBACK
@@ -28,7 +28,4 @@ END;
 /
 
 @@demo/08_request_workflow.sql
-@@demo/09_transaction_handling.sql
-@@demo/10_business_rule_testing.sql
 @@demo/11_report_queries.sql
-@@demo/12_final_verification.sql

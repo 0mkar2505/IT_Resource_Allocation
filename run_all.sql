@@ -44,5 +44,5 @@ PROMPT IT Resource Allocation - full installation and demonstration
 @@install.sql
 @@demo.sql
 COMMIT;
-PROMPT Run complete. Verification results are in logs/run_all.log.
+PROMPT Run complete. See logs/run_all.log for the installation and demo output.
 SPOOL OFF

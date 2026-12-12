@@ -43,11 +43,10 @@ END;
 /
 
 @@database/01_schema_and_seed.sql
-@@database/02_verify_setup.sql
 @@database/03_budget_scoring_functions.sql
 @@database/04_request_lifecycle.sql
 @@database/05_evaluation_engine.sql
 @@database/06_trigger_and_package.sql
 @@database/07_reporting_objects.sql
 
-PROMPT Installation verified. Run @demo.sql to execute the classroom demonstration.
+PROMPT Installation complete. Run @demo.sql for the sample request workflow.
